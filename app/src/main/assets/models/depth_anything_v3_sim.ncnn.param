@@ -1,0 +1,740 @@
+7767517
+738 942
+Input                    in0                      0 1 in0
+MemoryData               /Constant_1_output_0     0 1 1 0=1 1=1 2=3
+MemoryData               /Constant_2_output_0     0 1 2 0=1 1=1 2=3
+BinaryOp                 sub_0                    2 1 in0 1 3 0=1
+BinaryOp                 div_1                    2 1 3 2 4 0=3
+Convolution              conv_48                  1 1 4 5 0=384 1=14 11=14 12=1 13=14 14=0 2=1 3=14 4=0 5=1 6=225792
+Reshape                  reshape_191              1 1 5 6 0=1369 1=384
+Permute                  permute_161              1 1 6 7 0=1
+MemoryData               /model/backbone/Reshape_2_output_0 0 1 8 0=384 1=1
+Concat                   cat_0                    2 1 8 7 9 0=0
+MemoryData               model.backbone.pretrained.pos_embed 0 1 10 0=384 1=1370
+BinaryOp                 add_2                    2 1 9 10 11 0=0
+Split                    splitncnn_0              1 2 11 12 13
+LayerNorm                ln_81                    1 1 13 14 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_0                   1 1 14 15 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_192              1 1 15 16 0=64 1=6 11=3 2=1370
+Permute                  permute_162              1 1 16 17 0=8
+Slice                    unbind_0                 1 3 17 18 19 20 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_193              1 1 20 21 0=64 1=1370 2=6
+Reshape                  reshape_194              1 1 19 22 0=64 1=1370 2=6
+Reshape                  reshape_195              1 1 18 23 0=64 1=1370 2=6
+SDPA                     sdpa_278                 3 1 23 22 21 24 5=0
+Permute                  permute_163              1 1 24 25 0=2
+Reshape                  reshape_196              1 1 25 26 0=384 1=1370
+Gemm                     gemm_1                   1 1 26 27 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.0.ls1.gamma 0 1 28 0=384
+BinaryOp                 mul_3                    2 1 27 28 29 0=2
+BinaryOp                 add_4                    2 1 12 29 30 0=0
+Split                    splitncnn_1              1 2 30 31 32
+LayerNorm                ln_82                    1 1 32 33 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_2                   1 1 33 34 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_129                 1 1 34 35
+Gemm                     gemm_3                   1 1 35 36 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.0.ls2.gamma 0 1 37 0=384
+BinaryOp                 mul_5                    2 1 36 37 38 0=2
+BinaryOp                 add_6                    2 1 31 38 39 0=0
+Split                    splitncnn_2              1 2 39 40 41
+LayerNorm                ln_83                    1 1 41 42 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_4                   1 1 42 43 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_197              1 1 43 44 0=64 1=6 11=3 2=1370
+Permute                  permute_164              1 1 44 45 0=8
+Slice                    unbind_1                 1 3 45 46 47 48 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_198              1 1 48 49 0=64 1=1370 2=6
+Reshape                  reshape_199              1 1 47 50 0=64 1=1370 2=6
+Reshape                  reshape_200              1 1 46 51 0=64 1=1370 2=6
+SDPA                     sdpa_279                 3 1 51 50 49 52 5=0
+Permute                  permute_165              1 1 52 53 0=2
+Reshape                  reshape_201              1 1 53 54 0=384 1=1370
+Gemm                     gemm_5                   1 1 54 55 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.1.ls1.gamma 0 1 56 0=384
+BinaryOp                 mul_7                    2 1 55 56 57 0=2
+BinaryOp                 add_8                    2 1 40 57 58 0=0
+Split                    splitncnn_3              1 2 58 59 60
+LayerNorm                ln_84                    1 1 60 61 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_6                   1 1 61 62 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_130                 1 1 62 63
+Gemm                     gemm_7                   1 1 63 64 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.1.ls2.gamma 0 1 65 0=384
+BinaryOp                 mul_9                    2 1 64 65 66 0=2
+BinaryOp                 add_10                   2 1 59 66 67 0=0
+Split                    splitncnn_4              1 2 67 68 69
+LayerNorm                ln_85                    1 1 69 70 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_8                   1 1 70 71 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_202              1 1 71 72 0=64 1=6 11=3 2=1370
+Permute                  permute_166              1 1 72 73 0=8
+Slice                    unbind_2                 1 3 73 74 75 76 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_203              1 1 76 77 0=64 1=1370 2=6
+Reshape                  reshape_204              1 1 75 78 0=64 1=1370 2=6
+Reshape                  reshape_205              1 1 74 79 0=64 1=1370 2=6
+SDPA                     sdpa_280                 3 1 79 78 77 80 5=0
+Permute                  permute_167              1 1 80 81 0=2
+Reshape                  reshape_206              1 1 81 82 0=384 1=1370
+Gemm                     gemm_9                   1 1 82 83 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.2.ls1.gamma 0 1 84 0=384
+BinaryOp                 mul_11                   2 1 83 84 85 0=2
+BinaryOp                 add_12                   2 1 68 85 86 0=0
+Split                    splitncnn_5              1 2 86 87 88
+LayerNorm                ln_86                    1 1 88 89 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_10                  1 1 89 90 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_131                 1 1 90 91
+Gemm                     gemm_11                  1 1 91 92 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.2.ls2.gamma 0 1 93 0=384
+BinaryOp                 mul_13                   2 1 92 93 94 0=2
+BinaryOp                 add_14                   2 1 87 94 95 0=0
+Split                    splitncnn_6              1 2 95 96 97
+LayerNorm                ln_87                    1 1 97 98 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_12                  1 1 98 99 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_207              1 1 99 100 0=64 1=6 11=3 2=1370
+Permute                  permute_168              1 1 100 101 0=8
+Slice                    unbind_3                 1 3 101 102 103 104 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_208              1 1 104 105 0=64 1=1370 2=6
+Reshape                  reshape_209              1 1 103 106 0=64 1=1370 2=6
+Reshape                  reshape_210              1 1 102 107 0=64 1=1370 2=6
+SDPA                     sdpa_281                 3 1 107 106 105 108 5=0
+Permute                  permute_169              1 1 108 109 0=2
+Reshape                  reshape_211              1 1 109 110 0=384 1=1370
+Gemm                     gemm_13                  1 1 110 111 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.3.ls1.gamma 0 1 112 0=384
+BinaryOp                 mul_15                   2 1 111 112 113 0=2
+BinaryOp                 add_16                   2 1 96 113 114 0=0
+Split                    splitncnn_7              1 2 114 115 116
+LayerNorm                ln_88                    1 1 116 117 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_14                  1 1 117 118 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_132                 1 1 118 119
+Gemm                     gemm_15                  1 1 119 120 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.3.ls2.gamma 0 1 121 0=384
+BinaryOp                 mul_17                   2 1 120 121 122 0=2
+BinaryOp                 add_18                   2 1 115 122 123 0=0
+Reshape                  reshape_212              1 1 123 124 0=384 1=1370 2=1
+MemoryData               /model/backbone/Concat_4_output_0 0 1 125 0=3 1=1 2=1
+MemoryData               /model/backbone/Reshape_25_output_0 0 1 126 0=384 1=1 2=1
+ScatterND                ScatterND_122            3 1 124 125 126 127
+Reshape                  reshape_213              1 1 127 128 0=384 1=1370
+Split                    splitncnn_8              1 2 128 129 130
+LayerNorm                ln_89                    1 1 130 131 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_16                  1 1 131 132 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_214              1 1 132 133 0=64 1=6 11=3 2=1370
+Permute                  permute_170              1 1 133 134 0=8
+Slice                    unbind_4                 1 3 134 135 136 137 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_215              1 1 137 138 0=64 1=1370 2=6
+Reshape                  reshape_216              1 1 136 139 0=64 1=1370 2=6
+Reshape                  reshape_217              1 1 135 140 0=64 1=1370 2=6
+LayerNorm                ln_90                    1 1 140 141 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_9              1 5 141 142 143 144 145 146
+LayerNorm                ln_91                    1 1 139 147 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_10             1 5 147 148 149 150 151 152
+Slice                    tensor_split_0           1 2 146 153 154 -23300=2,32,-233 1=2
+MemoryData               /model/backbone/blocks.4/attn//Unsqueeze_output_0 0 1 155 0=32 1=1370 2=1
+Split                    splitncnn_0              1 8 155 156 157 158 159 160 161 162 163
+Crop                     slice_0                  1 1 145 164 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_1                  1 1 144 165 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_19                   1 1 165 166 0=1
+Concat                   cat_1                    2 1 166 164 167 0=2
+MemoryData               /model/backbone/blocks.4/attn//Unsqueeze_1_output_0 0 1 168 0=32 1=1370 2=1
+Split                    splitncnn_1              1 8 168 169 170 171 172 173 174 175 176
+BinaryOp                 mul_20                   2 1 167 169 177 0=2
+BinaryOp                 mul_21                   2 1 153 156 178 0=2
+BinaryOp                 add_22                   2 1 178 177 179 0=0
+MemoryData               /model/backbone/blocks.4/attn//Unsqueeze_2_output_0 0 1 180 0=32 1=1370 2=1
+Split                    splitncnn_2              1 8 180 181 182 183 184 185 186 187 188
+Crop                     slice_2                  1 1 143 189 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_3                  1 1 142 190 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_23                   1 1 190 191 0=1
+Concat                   cat_2                    2 1 191 189 192 0=2
+MemoryData               /model/backbone/blocks.4/attn//Unsqueeze_3_output_0 0 1 193 0=32 1=1370 2=1
+Split                    splitncnn_3              1 8 193 194 195 196 197 198 199 200 201
+BinaryOp                 mul_24                   2 1 192 194 202 0=2
+BinaryOp                 mul_25                   2 1 154 181 203 0=2
+BinaryOp                 add_26                   2 1 203 202 204 0=0
+Concat                   cat_3                    2 1 179 204 205 0=2
+Slice                    tensor_split_1           1 2 152 206 207 -23300=2,32,-233 1=2
+Crop                     slice_4                  1 1 151 208 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_5                  1 1 150 209 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_27                   1 1 209 210 0=1
+Concat                   cat_4                    2 1 210 208 211 0=2
+BinaryOp                 mul_28                   2 1 211 176 212 0=2
+BinaryOp                 mul_29                   2 1 206 163 213 0=2
+BinaryOp                 add_30                   2 1 213 212 214 0=0
+Crop                     slice_6                  1 1 149 215 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_7                  1 1 148 216 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_31                   1 1 216 217 0=1
+Concat                   cat_5                    2 1 217 215 218 0=2
+BinaryOp                 mul_32                   2 1 218 201 219 0=2
+BinaryOp                 mul_33                   2 1 207 188 220 0=2
+BinaryOp                 add_34                   2 1 220 219 221 0=0
+Concat                   cat_6                    2 1 214 221 222 0=2
+SDPA                     sdpa_282                 3 1 205 222 138 223 5=0
+Permute                  permute_171              1 1 223 224 0=2
+Reshape                  reshape_218              1 1 224 225 0=384 1=1370
+Gemm                     gemm_17                  1 1 225 226 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.4.ls1.gamma 0 1 227 0=384
+BinaryOp                 mul_35                   2 1 226 227 228 0=2
+BinaryOp                 add_36                   2 1 129 228 229 0=0
+Split                    splitncnn_11             1 2 229 230 231
+LayerNorm                ln_92                    1 1 231 232 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_18                  1 1 232 233 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_133                 1 1 233 234
+Gemm                     gemm_19                  1 1 234 235 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.4.ls2.gamma 0 1 236 0=384
+BinaryOp                 mul_37                   2 1 235 236 237 0=2
+BinaryOp                 add_38                   2 1 230 237 238 0=0
+Reshape                  reshape_219              1 1 238 239 0=384 1=1370 2=1
+Split                    splitncnn_12             1 2 239 240 241
+Reshape                  reshape_220              1 1 241 242 0=384 1=1370
+Split                    splitncnn_13             1 2 242 243 244
+LayerNorm                ln_93                    1 1 244 245 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_20                  1 1 245 246 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_221              1 1 246 247 0=64 1=6 11=3 2=1370
+Permute                  permute_172              1 1 247 248 0=8
+Slice                    unbind_5                 1 3 248 249 250 251 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_222              1 1 251 252 0=64 1=1370 2=6
+Reshape                  reshape_223              1 1 250 253 0=64 1=1370 2=6
+Reshape                  reshape_224              1 1 249 254 0=64 1=1370 2=6
+LayerNorm                ln_94                    1 1 254 255 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_14             1 5 255 256 257 258 259 260
+LayerNorm                ln_95                    1 1 253 261 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_15             1 5 261 262 263 264 265 266
+Slice                    tensor_split_2           1 2 260 267 268 -23300=2,32,-233 1=2
+MemoryData               /model/backbone/blocks.5/attn/Unsqueeze_output_0 0 1 269 0=32 1=1370 2=1
+Split                    splitncnn_4              1 16 269 270 271 272 273 274 275 276 277 278 279 280 281 282 283 284 285
+Crop                     slice_8                  1 1 259 286 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_9                  1 1 258 287 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_39                   1 1 287 288 0=1
+Concat                   cat_7                    2 1 288 286 289 0=2
+MemoryData               /model/backbone/blocks.5/attn/Unsqueeze_1_output_0 0 1 290 0=32 1=1370 2=1
+Split                    splitncnn_5              1 16 290 291 292 293 294 295 296 297 298 299 300 301 302 303 304 305 306
+BinaryOp                 mul_40                   2 1 289 291 307 0=2
+BinaryOp                 mul_41                   2 1 267 270 308 0=2
+BinaryOp                 add_42                   2 1 308 307 309 0=0
+Crop                     slice_10                 1 1 257 310 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_11                 1 1 256 311 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_43                   1 1 311 312 0=1
+Concat                   cat_8                    2 1 312 310 313 0=2
+BinaryOp                 mul_44                   2 1 313 306 314 0=2
+BinaryOp                 mul_45                   2 1 268 285 315 0=2
+BinaryOp                 add_46                   2 1 315 314 316 0=0
+Concat                   cat_9                    2 1 309 316 317 0=2
+Slice                    tensor_split_3           1 2 266 318 319 -23300=2,32,-233 1=2
+Crop                     slice_12                 1 1 265 320 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_13                 1 1 264 321 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_47                   1 1 321 322 0=1
+Concat                   cat_10                   2 1 322 320 323 0=2
+BinaryOp                 mul_48                   2 1 323 305 324 0=2
+BinaryOp                 mul_49                   2 1 318 284 325 0=2
+BinaryOp                 add_50                   2 1 325 324 326 0=0
+Crop                     slice_14                 1 1 263 327 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_15                 1 1 262 328 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_51                   1 1 328 329 0=1
+Concat                   cat_11                   2 1 329 327 330 0=2
+BinaryOp                 mul_52                   2 1 330 304 331 0=2
+BinaryOp                 mul_53                   2 1 319 283 332 0=2
+BinaryOp                 add_54                   2 1 332 331 333 0=0
+Concat                   cat_12                   2 1 326 333 334 0=2
+SDPA                     sdpa_283                 3 1 317 334 252 335 5=0
+Permute                  permute_173              1 1 335 336 0=2
+Reshape                  reshape_225              1 1 336 337 0=384 1=1370
+Gemm                     gemm_21                  1 1 337 338 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.5.ls1.gamma 0 1 339 0=384
+BinaryOp                 mul_55                   2 1 338 339 340 0=2
+BinaryOp                 add_56                   2 1 243 340 341 0=0
+Split                    splitncnn_16             1 2 341 342 343
+LayerNorm                ln_96                    1 1 343 344 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_22                  1 1 344 345 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_134                 1 1 345 346
+Gemm                     gemm_23                  1 1 346 347 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.5.ls2.gamma 0 1 348 0=384
+BinaryOp                 mul_57                   2 1 347 348 349 0=2
+BinaryOp                 add_58                   2 1 342 349 350 0=0
+Reshape                  reshape_226              1 1 350 351 0=384 1=1370 2=1
+Split                    splitncnn_17             1 2 351 352 353
+Concat                   cat_13                   2 1 240 352 354 0=2
+Reshape                  reshape_227              1 1 353 355 0=384 1=1370
+Split                    splitncnn_18             1 2 355 356 357
+LayerNorm                ln_97                    1 1 357 358 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_24                  1 1 358 359 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_228              1 1 359 360 0=64 1=6 11=3 2=1370
+Permute                  permute_174              1 1 360 361 0=8
+Slice                    unbind_6                 1 3 361 362 363 364 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_229              1 1 364 365 0=64 1=1370 2=6
+Reshape                  reshape_230              1 1 363 366 0=64 1=1370 2=6
+Reshape                  reshape_231              1 1 362 367 0=64 1=1370 2=6
+LayerNorm                ln_98                    1 1 367 368 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_19             1 5 368 369 370 371 372 373
+LayerNorm                ln_99                    1 1 366 374 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_20             1 5 374 375 376 377 378 379
+Slice                    tensor_split_4           1 2 373 380 381 -23300=2,32,-233 1=2
+Crop                     slice_16                 1 1 372 382 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_17                 1 1 371 383 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_59                   1 1 383 384 0=1
+Concat                   cat_14                   2 1 384 382 385 0=2
+BinaryOp                 mul_60                   2 1 385 175 386 0=2
+BinaryOp                 mul_61                   2 1 380 162 387 0=2
+BinaryOp                 add_62                   2 1 387 386 388 0=0
+Crop                     slice_18                 1 1 370 389 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_19                 1 1 369 390 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_63                   1 1 390 391 0=1
+Concat                   cat_15                   2 1 391 389 392 0=2
+BinaryOp                 mul_64                   2 1 392 200 393 0=2
+BinaryOp                 mul_65                   2 1 381 187 394 0=2
+BinaryOp                 add_66                   2 1 394 393 395 0=0
+Concat                   cat_16                   2 1 388 395 396 0=2
+Slice                    tensor_split_5           1 2 379 397 398 -23300=2,32,-233 1=2
+Crop                     slice_20                 1 1 378 399 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_21                 1 1 377 400 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_67                   1 1 400 401 0=1
+Concat                   cat_17                   2 1 401 399 402 0=2
+BinaryOp                 mul_68                   2 1 402 174 403 0=2
+BinaryOp                 mul_69                   2 1 397 161 404 0=2
+BinaryOp                 add_70                   2 1 404 403 405 0=0
+Crop                     slice_22                 1 1 376 406 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_23                 1 1 375 407 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_71                   1 1 407 408 0=1
+Concat                   cat_18                   2 1 408 406 409 0=2
+BinaryOp                 mul_72                   2 1 409 199 410 0=2
+BinaryOp                 mul_73                   2 1 398 186 411 0=2
+BinaryOp                 add_74                   2 1 411 410 412 0=0
+Concat                   cat_19                   2 1 405 412 413 0=2
+SDPA                     sdpa_284                 3 1 396 413 365 414 5=0
+Permute                  permute_175              1 1 414 415 0=2
+Reshape                  reshape_232              1 1 415 416 0=384 1=1370
+Gemm                     gemm_25                  1 1 416 417 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.6.ls1.gamma 0 1 418 0=384
+BinaryOp                 mul_75                   2 1 417 418 419 0=2
+BinaryOp                 add_76                   2 1 356 419 420 0=0
+Split                    splitncnn_21             1 2 420 421 422
+LayerNorm                ln_100                   1 1 422 423 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_26                  1 1 423 424 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_135                 1 1 424 425
+Gemm                     gemm_27                  1 1 425 426 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.6.ls2.gamma 0 1 427 0=384
+BinaryOp                 mul_77                   2 1 426 427 428 0=2
+BinaryOp                 add_78                   2 1 421 428 429 0=0
+Reshape                  reshape_233              1 1 429 430 0=384 1=1370 2=1
+Split                    splitncnn_22             1 2 430 431 432
+Reshape                  reshape_234              1 1 432 433 0=384 1=1370
+Split                    splitncnn_23             1 2 433 434 435
+LayerNorm                ln_101                   1 1 435 436 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_28                  1 1 436 437 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_235              1 1 437 438 0=64 1=6 11=3 2=1370
+Permute                  permute_176              1 1 438 439 0=8
+Slice                    unbind_7                 1 3 439 440 441 442 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_236              1 1 442 443 0=64 1=1370 2=6
+Reshape                  reshape_237              1 1 441 444 0=64 1=1370 2=6
+Reshape                  reshape_238              1 1 440 445 0=64 1=1370 2=6
+LayerNorm                ln_102                   1 1 445 446 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_24             1 5 446 447 448 449 450 451
+LayerNorm                ln_103                   1 1 444 452 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_25             1 5 452 453 454 455 456 457
+Slice                    tensor_split_6           1 2 451 458 459 -23300=2,32,-233 1=2
+Crop                     slice_24                 1 1 450 460 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_25                 1 1 449 461 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_79                   1 1 461 462 0=1
+Concat                   cat_20                   2 1 462 460 463 0=2
+BinaryOp                 mul_80                   2 1 463 303 464 0=2
+BinaryOp                 mul_81                   2 1 458 282 465 0=2
+BinaryOp                 add_82                   2 1 465 464 466 0=0
+Crop                     slice_26                 1 1 448 467 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_27                 1 1 447 468 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_83                   1 1 468 469 0=1
+Concat                   cat_21                   2 1 469 467 470 0=2
+BinaryOp                 mul_84                   2 1 470 302 471 0=2
+BinaryOp                 mul_85                   2 1 459 281 472 0=2
+BinaryOp                 add_86                   2 1 472 471 473 0=0
+Concat                   cat_22                   2 1 466 473 474 0=2
+Slice                    tensor_split_7           1 2 457 475 476 -23300=2,32,-233 1=2
+Crop                     slice_28                 1 1 456 477 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_29                 1 1 455 478 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_87                   1 1 478 479 0=1
+Concat                   cat_23                   2 1 479 477 480 0=2
+BinaryOp                 mul_88                   2 1 480 301 481 0=2
+BinaryOp                 mul_89                   2 1 475 280 482 0=2
+BinaryOp                 add_90                   2 1 482 481 483 0=0
+Crop                     slice_30                 1 1 454 484 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_31                 1 1 453 485 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_91                   1 1 485 486 0=1
+Concat                   cat_24                   2 1 486 484 487 0=2
+BinaryOp                 mul_92                   2 1 487 300 488 0=2
+BinaryOp                 mul_93                   2 1 476 279 489 0=2
+BinaryOp                 add_94                   2 1 489 488 490 0=0
+Concat                   cat_25                   2 1 483 490 491 0=2
+SDPA                     sdpa_285                 3 1 474 491 443 492 5=0
+Permute                  permute_177              1 1 492 493 0=2
+Reshape                  reshape_239              1 1 493 494 0=384 1=1370
+Gemm                     gemm_29                  1 1 494 495 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.7.ls1.gamma 0 1 496 0=384
+BinaryOp                 mul_95                   2 1 495 496 497 0=2
+BinaryOp                 add_96                   2 1 434 497 498 0=0
+Split                    splitncnn_26             1 2 498 499 500
+LayerNorm                ln_104                   1 1 500 501 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_30                  1 1 501 502 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_136                 1 1 502 503
+Gemm                     gemm_31                  1 1 503 504 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.7.ls2.gamma 0 1 505 0=384
+BinaryOp                 mul_97                   2 1 504 505 506 0=2
+BinaryOp                 add_98                   2 1 499 506 507 0=0
+Reshape                  reshape_240              1 1 507 508 0=384 1=1370 2=1
+Split                    splitncnn_27             1 2 508 509 510
+Concat                   cat_26                   2 1 431 509 511 0=2
+Reshape                  reshape_241              1 1 510 512 0=384 1=1370
+Split                    splitncnn_28             1 2 512 513 514
+LayerNorm                ln_105                   1 1 514 515 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_32                  1 1 515 516 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_242              1 1 516 517 0=64 1=6 11=3 2=1370
+Permute                  permute_178              1 1 517 518 0=8
+Slice                    unbind_8                 1 3 518 519 520 521 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_243              1 1 521 522 0=64 1=1370 2=6
+Reshape                  reshape_244              1 1 520 523 0=64 1=1370 2=6
+Reshape                  reshape_245              1 1 519 524 0=64 1=1370 2=6
+LayerNorm                ln_106                   1 1 524 525 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_29             1 5 525 526 527 528 529 530
+LayerNorm                ln_107                   1 1 523 531 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_30             1 5 531 532 533 534 535 536
+Slice                    tensor_split_8           1 2 530 537 538 -23300=2,32,-233 1=2
+Crop                     slice_32                 1 1 529 539 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_33                 1 1 528 540 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_99                   1 1 540 541 0=1
+Concat                   cat_27                   2 1 541 539 542 0=2
+BinaryOp                 mul_100                  2 1 542 173 543 0=2
+BinaryOp                 mul_101                  2 1 537 160 544 0=2
+BinaryOp                 add_102                  2 1 544 543 545 0=0
+Crop                     slice_34                 1 1 527 546 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_35                 1 1 526 547 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_103                  1 1 547 548 0=1
+Concat                   cat_28                   2 1 548 546 549 0=2
+BinaryOp                 mul_104                  2 1 549 198 550 0=2
+BinaryOp                 mul_105                  2 1 538 185 551 0=2
+BinaryOp                 add_106                  2 1 551 550 552 0=0
+Concat                   cat_29                   2 1 545 552 553 0=2
+Slice                    tensor_split_9           1 2 536 554 555 -23300=2,32,-233 1=2
+Crop                     slice_36                 1 1 535 556 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_37                 1 1 534 557 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_107                  1 1 557 558 0=1
+Concat                   cat_30                   2 1 558 556 559 0=2
+BinaryOp                 mul_108                  2 1 559 172 560 0=2
+BinaryOp                 mul_109                  2 1 554 159 561 0=2
+BinaryOp                 add_110                  2 1 561 560 562 0=0
+Crop                     slice_38                 1 1 533 563 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_39                 1 1 532 564 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_111                  1 1 564 565 0=1
+Concat                   cat_31                   2 1 565 563 566 0=2
+BinaryOp                 mul_112                  2 1 566 197 567 0=2
+BinaryOp                 mul_113                  2 1 555 184 568 0=2
+BinaryOp                 add_114                  2 1 568 567 569 0=0
+Concat                   cat_32                   2 1 562 569 570 0=2
+SDPA                     sdpa_286                 3 1 553 570 522 571 5=0
+Permute                  permute_179              1 1 571 572 0=2
+Reshape                  reshape_246              1 1 572 573 0=384 1=1370
+Gemm                     gemm_33                  1 1 573 574 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.8.ls1.gamma 0 1 575 0=384
+BinaryOp                 mul_115                  2 1 574 575 576 0=2
+BinaryOp                 add_116                  2 1 513 576 577 0=0
+Split                    splitncnn_31             1 2 577 578 579
+LayerNorm                ln_108                   1 1 579 580 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_34                  1 1 580 581 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_137                 1 1 581 582
+Gemm                     gemm_35                  1 1 582 583 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.8.ls2.gamma 0 1 584 0=384
+BinaryOp                 mul_117                  2 1 583 584 585 0=2
+BinaryOp                 add_118                  2 1 578 585 586 0=0
+Reshape                  reshape_247              1 1 586 587 0=384 1=1370 2=1
+Split                    splitncnn_32             1 2 587 588 589
+Reshape                  reshape_248              1 1 589 590 0=384 1=1370
+Split                    splitncnn_33             1 2 590 591 592
+LayerNorm                ln_109                   1 1 592 593 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_36                  1 1 593 594 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_249              1 1 594 595 0=64 1=6 11=3 2=1370
+Permute                  permute_180              1 1 595 596 0=8
+Slice                    unbind_9                 1 3 596 597 598 599 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_250              1 1 599 600 0=64 1=1370 2=6
+Reshape                  reshape_251              1 1 598 601 0=64 1=1370 2=6
+Reshape                  reshape_252              1 1 597 602 0=64 1=1370 2=6
+LayerNorm                ln_110                   1 1 602 603 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_34             1 5 603 604 605 606 607 608
+LayerNorm                ln_111                   1 1 601 609 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_35             1 5 609 610 611 612 613 614
+Slice                    tensor_split_10          1 2 608 615 616 -23300=2,32,-233 1=2
+Crop                     slice_40                 1 1 607 617 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_41                 1 1 606 618 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_119                  1 1 618 619 0=1
+Concat                   cat_33                   2 1 619 617 620 0=2
+BinaryOp                 mul_120                  2 1 620 299 621 0=2
+BinaryOp                 mul_121                  2 1 615 278 622 0=2
+BinaryOp                 add_122                  2 1 622 621 623 0=0
+Crop                     slice_42                 1 1 605 624 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_43                 1 1 604 625 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_123                  1 1 625 626 0=1
+Concat                   cat_34                   2 1 626 624 627 0=2
+BinaryOp                 mul_124                  2 1 627 298 628 0=2
+BinaryOp                 mul_125                  2 1 616 277 629 0=2
+BinaryOp                 add_126                  2 1 629 628 630 0=0
+Concat                   cat_35                   2 1 623 630 631 0=2
+Slice                    tensor_split_11          1 2 614 632 633 -23300=2,32,-233 1=2
+Crop                     slice_44                 1 1 613 634 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_45                 1 1 612 635 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_127                  1 1 635 636 0=1
+Concat                   cat_36                   2 1 636 634 637 0=2
+BinaryOp                 mul_128                  2 1 637 297 638 0=2
+BinaryOp                 mul_129                  2 1 632 276 639 0=2
+BinaryOp                 add_130                  2 1 639 638 640 0=0
+Crop                     slice_46                 1 1 611 641 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_47                 1 1 610 642 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_131                  1 1 642 643 0=1
+Concat                   cat_37                   2 1 643 641 644 0=2
+BinaryOp                 mul_132                  2 1 644 296 645 0=2
+BinaryOp                 mul_133                  2 1 633 275 646 0=2
+BinaryOp                 add_134                  2 1 646 645 647 0=0
+Concat                   cat_38                   2 1 640 647 648 0=2
+SDPA                     sdpa_287                 3 1 631 648 600 649 5=0
+Permute                  permute_181              1 1 649 650 0=2
+Reshape                  reshape_253              1 1 650 651 0=384 1=1370
+Gemm                     gemm_37                  1 1 651 652 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.9.ls1.gamma 0 1 653 0=384
+BinaryOp                 mul_135                  2 1 652 653 654 0=2
+BinaryOp                 add_136                  2 1 591 654 655 0=0
+Split                    splitncnn_36             1 2 655 656 657
+LayerNorm                ln_112                   1 1 657 658 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_38                  1 1 658 659 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_138                 1 1 659 660
+Gemm                     gemm_39                  1 1 660 661 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.9.ls2.gamma 0 1 662 0=384
+BinaryOp                 mul_137                  2 1 661 662 663 0=2
+BinaryOp                 add_138                  2 1 656 663 664 0=0
+Reshape                  reshape_254              1 1 664 665 0=384 1=1370 2=1
+Split                    splitncnn_37             1 2 665 666 667
+Concat                   cat_39                   2 1 588 666 668 0=2
+Reshape                  reshape_255              1 1 667 669 0=384 1=1370
+Split                    splitncnn_38             1 2 669 670 671
+LayerNorm                ln_113                   1 1 671 672 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_40                  1 1 672 673 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_256              1 1 673 674 0=64 1=6 11=3 2=1370
+Permute                  permute_182              1 1 674 675 0=8
+Slice                    unbind_10                1 3 675 676 677 678 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_257              1 1 678 679 0=64 1=1370 2=6
+Reshape                  reshape_258              1 1 677 680 0=64 1=1370 2=6
+Reshape                  reshape_259              1 1 676 681 0=64 1=1370 2=6
+LayerNorm                ln_114                   1 1 681 682 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_39             1 5 682 683 684 685 686 687
+LayerNorm                ln_115                   1 1 680 688 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_40             1 5 688 689 690 691 692 693
+Slice                    tensor_split_12          1 2 687 694 695 -23300=2,32,-233 1=2
+Crop                     slice_48                 1 1 686 696 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_49                 1 1 685 697 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_139                  1 1 697 698 0=1
+Concat                   cat_40                   2 1 698 696 699 0=2
+BinaryOp                 mul_140                  2 1 699 171 700 0=2
+BinaryOp                 mul_141                  2 1 694 158 701 0=2
+BinaryOp                 add_142                  2 1 701 700 702 0=0
+Crop                     slice_50                 1 1 684 703 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_51                 1 1 683 704 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_143                  1 1 704 705 0=1
+Concat                   cat_41                   2 1 705 703 706 0=2
+BinaryOp                 mul_144                  2 1 706 196 707 0=2
+BinaryOp                 mul_145                  2 1 695 183 708 0=2
+BinaryOp                 add_146                  2 1 708 707 709 0=0
+Concat                   cat_42                   2 1 702 709 710 0=2
+Slice                    tensor_split_13          1 2 693 711 712 -23300=2,32,-233 1=2
+Crop                     slice_52                 1 1 692 713 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_53                 1 1 691 714 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_147                  1 1 714 715 0=1
+Concat                   cat_43                   2 1 715 713 716 0=2
+BinaryOp                 mul_148                  2 1 716 170 717 0=2
+BinaryOp                 mul_149                  2 1 711 157 718 0=2
+BinaryOp                 add_150                  2 1 718 717 719 0=0
+Crop                     slice_54                 1 1 690 720 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_55                 1 1 689 721 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_151                  1 1 721 722 0=1
+Concat                   cat_44                   2 1 722 720 723 0=2
+BinaryOp                 mul_152                  2 1 723 195 724 0=2
+BinaryOp                 mul_153                  2 1 712 182 725 0=2
+BinaryOp                 add_154                  2 1 725 724 726 0=0
+Concat                   cat_45                   2 1 719 726 727 0=2
+SDPA                     sdpa_288                 3 1 710 727 679 728 5=0
+Permute                  permute_183              1 1 728 729 0=2
+Reshape                  reshape_260              1 1 729 730 0=384 1=1370
+Gemm                     gemm_41                  1 1 730 731 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.10.ls1.gamma 0 1 732 0=384
+BinaryOp                 mul_155                  2 1 731 732 733 0=2
+BinaryOp                 add_156                  2 1 670 733 734 0=0
+Split                    splitncnn_41             1 2 734 735 736
+LayerNorm                ln_116                   1 1 736 737 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_42                  1 1 737 738 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_139                 1 1 738 739
+Gemm                     gemm_43                  1 1 739 740 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.10.ls2.gamma 0 1 741 0=384
+BinaryOp                 mul_157                  2 1 740 741 742 0=2
+BinaryOp                 add_158                  2 1 735 742 743 0=0
+Reshape                  reshape_261              1 1 743 744 0=384 1=1370 2=1
+Split                    splitncnn_42             1 2 744 745 746
+Reshape                  reshape_262              1 1 746 747 0=384 1=1370
+Split                    splitncnn_43             1 2 747 748 749
+LayerNorm                ln_117                   1 1 749 750 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_44                  1 1 750 751 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1152 9=384
+Reshape                  reshape_263              1 1 751 752 0=64 1=6 11=3 2=1370
+Permute                  permute_184              1 1 752 753 0=8
+Slice                    unbind_11                1 3 753 754 755 756 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_264              1 1 756 757 0=64 1=1370 2=6
+Reshape                  reshape_265              1 1 755 758 0=64 1=1370 2=6
+Reshape                  reshape_266              1 1 754 759 0=64 1=1370 2=6
+LayerNorm                ln_118                   1 1 759 760 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_44             1 5 760 761 762 763 764 765
+LayerNorm                ln_119                   1 1 758 766 0=64 1=1.000000e-05 2=1
+Split                    splitncnn_45             1 5 766 767 768 769 770 771
+Slice                    tensor_split_14          1 2 765 772 773 -23300=2,32,-233 1=2
+Crop                     slice_56                 1 1 764 774 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_57                 1 1 763 775 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_159                  1 1 775 776 0=1
+Concat                   cat_46                   2 1 776 774 777 0=2
+BinaryOp                 mul_160                  2 1 777 295 778 0=2
+BinaryOp                 mul_161                  2 1 772 274 779 0=2
+BinaryOp                 add_162                  2 1 779 778 780 0=0
+Crop                     slice_58                 1 1 762 781 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_59                 1 1 761 782 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_163                  1 1 782 783 0=1
+Concat                   cat_47                   2 1 783 781 784 0=2
+BinaryOp                 mul_164                  2 1 784 294 785 0=2
+BinaryOp                 mul_165                  2 1 773 273 786 0=2
+BinaryOp                 add_166                  2 1 786 785 787 0=0
+Concat                   cat_48                   2 1 780 787 788 0=2
+Slice                    tensor_split_15          1 2 771 789 790 -23300=2,32,-233 1=2
+Crop                     slice_60                 1 1 770 791 -23310=4,1,6,1370,16 -23311=4,0,0,1,2 -23309=4,0,0,0,0
+Crop                     slice_61                 1 1 769 792 -23310=4,1,6,1370,32 -23311=4,0,0,1,2 -23309=4,0,0,0,16
+UnaryOp                  neg_167                  1 1 792 793 0=1
+Concat                   cat_49                   2 1 793 791 794 0=2
+BinaryOp                 mul_168                  2 1 794 293 795 0=2
+BinaryOp                 mul_169                  2 1 789 272 796 0=2
+BinaryOp                 add_170                  2 1 796 795 797 0=0
+Crop                     slice_62                 1 1 768 798 -23310=4,1,6,1370,48 -23311=4,0,0,1,2 -23309=4,0,0,0,32
+Crop                     slice_63                 1 1 767 799 -23310=4,1,6,1370,64 -23311=4,0,0,1,2 -23309=4,0,0,0,48
+UnaryOp                  neg_171                  1 1 799 800 0=1
+Concat                   cat_50                   2 1 800 798 801 0=2
+BinaryOp                 mul_172                  2 1 801 292 802 0=2
+BinaryOp                 mul_173                  2 1 790 271 803 0=2
+BinaryOp                 add_174                  2 1 803 802 804 0=0
+Concat                   cat_51                   2 1 797 804 805 0=2
+SDPA                     sdpa_289                 3 1 788 805 757 806 5=0
+Permute                  permute_185              1 1 806 807 0=2
+Reshape                  reshape_267              1 1 807 808 0=384 1=1370
+Gemm                     gemm_45                  1 1 808 809 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=384
+MemoryData               model.backbone.pretrained.blocks.11.ls1.gamma 0 1 810 0=384
+BinaryOp                 mul_175                  2 1 809 810 811 0=2
+BinaryOp                 add_176                  2 1 748 811 812 0=0
+Split                    splitncnn_46             1 2 812 813 814
+LayerNorm                ln_120                   1 1 814 815 0=384 1=1.000000e-06 2=1
+Gemm                     gemm_46                  1 1 815 816 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=1536 9=384
+GELU                     gelu_140                 1 1 816 817
+Gemm                     gemm_47                  1 1 817 818 10=4 2=0 3=1 4=0 5=1 6=1 7=1370 8=384 9=1536
+MemoryData               model.backbone.pretrained.blocks.11.ls2.gamma 0 1 819 0=384
+BinaryOp                 mul_177                  2 1 818 819 820 0=2
+BinaryOp                 add_178                  2 1 813 820 821 0=0
+Reshape                  reshape_268              1 1 821 822 0=384 1=1370 2=1
+Concat                   cat_52                   2 1 745 822 823 0=2
+Slice                    tensor_split_16          1 2 354 824 825 -23300=2,384,-233 1=2
+LayerNorm                ln_121                   1 1 825 826 0=384 1=1.000000e-05 2=1
+Concat                   cat_53                   2 1 824 826 827 0=2
+Slice                    tensor_split_17          1 2 511 828 829 -23300=2,384,-233 1=2
+LayerNorm                ln_122                   1 1 829 830 0=384 1=1.000000e-05 2=1
+Concat                   cat_54                   2 1 828 830 831 0=2
+Slice                    tensor_split_18          1 2 668 832 833 -23300=2,384,-233 1=2
+LayerNorm                ln_123                   1 1 833 834 0=384 1=1.000000e-05 2=1
+Concat                   cat_55                   2 1 832 834 835 0=2
+Slice                    tensor_split_19          1 2 823 836 837 -23300=2,384,-233 1=2
+LayerNorm                ln_124                   1 1 837 838 0=384 1=1.000000e-05 2=1
+Concat                   cat_56                   2 1 836 838 839 0=2
+Crop                     slice_64                 1 1 827 840 -23310=1,-233 -23311=1,1 -23309=1,1
+Crop                     slice_65                 1 1 831 841 -23310=1,-233 -23311=1,1 -23309=1,1
+Crop                     slice_66                 1 1 835 842 -23310=1,-233 -23311=1,1 -23309=1,1
+Crop                     slice_67                 1 1 839 843 -23310=1,-233 -23311=1,1 -23309=1,1
+Reshape                  reshape_269              1 1 840 844 0=768 1=1369
+Reshape                  reshape_270              1 1 841 845 0=768 1=1369
+Reshape                  reshape_271              1 1 842 846 0=768 1=1369
+Reshape                  reshape_272              1 1 843 847 0=768 1=1369
+LayerNorm                ln_125                   1 1 844 848 0=768 1=1.000000e-05 2=1
+Permute                  permute_186              1 1 848 849 0=1
+Reshape                  reshape_273              1 1 849 850 0=37 1=37 2=768
+Convolution              conv_49                  1 1 850 851 0=48 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=36864
+MemoryData               /model/head/Expand_2_output_0 0 1 852 0=37 1=37 2=48
+BinaryOp                 add_179                  2 1 851 852 853 0=0
+Deconvolution            deconv_79                1 1 853 854 0=48 1=4 11=4 12=1 13=4 14=0 18=0 19=0 2=1 3=4 4=0 5=1 6=36864
+LayerNorm                ln_126                   1 1 845 855 0=768 1=1.000000e-05 2=1
+Permute                  permute_187              1 1 855 856 0=1
+Reshape                  reshape_274              1 1 856 857 0=37 1=37 2=768
+Convolution              conv_50                  1 1 857 858 0=96 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=73728
+MemoryData               /model/head/Expand_5_output_0 0 1 859 0=37 1=37 2=96
+BinaryOp                 add_180                  2 1 858 859 860 0=0
+Deconvolution            deconv_80                1 1 860 861 0=96 1=2 11=2 12=1 13=2 14=0 18=0 19=0 2=1 3=2 4=0 5=1 6=36864
+LayerNorm                ln_127                   1 1 846 862 0=768 1=1.000000e-05 2=1
+Permute                  permute_188              1 1 862 863 0=1
+Reshape                  reshape_275              1 1 863 864 0=37 1=37 2=768
+Convolution              conv_51                  1 1 864 865 0=192 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=147456
+MemoryData               /model/head/Expand_8_output_0 0 1 866 0=37 1=37 2=192
+BinaryOp                 add_181                  2 1 865 866 867 0=0
+LayerNorm                ln_128                   1 1 847 868 0=768 1=1.000000e-05 2=1
+Permute                  permute_189              1 1 868 869 0=1
+Reshape                  reshape_276              1 1 869 870 0=37 1=37 2=768
+Convolution              conv_52                  1 1 870 871 0=384 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=294912
+MemoryData               /model/head/Expand_11_output_0 0 1 872 0=37 1=37 2=384
+BinaryOp                 add_182                  2 1 871 872 873 0=0
+Convolution              conv_53                  1 1 873 874 0=384 1=3 11=3 12=1 13=2 14=1 2=1 3=2 4=1 5=1 6=1327104
+Convolution              conv_54                  1 1 854 875 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=0 6=27648
+Split                    splitncnn_47             1 2 875 876 877
+Convolution              conv_55                  1 1 861 878 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=0 6=55296
+Split                    splitncnn_48             1 2 878 879 880
+Convolution              conv_56                  1 1 867 881 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=0 6=110592
+Split                    splitncnn_49             1 2 881 882 883
+Convolution              conv_57                  1 1 874 884 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=0 6=221184
+Split                    splitncnn_50             1 2 884 885 886
+ReLU                     relu_146                 1 1 886 887
+Convolution              convrelu_0               1 1 887 888 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864 9=1
+Convolution              conv_59                  1 1 888 889 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864
+BinaryOp                 add_183                  2 1 889 885 890 0=0
+Interp                   interpolate_141          1 1 890 891 0=2 3=37 4=37 6=1
+Convolution              conv_60                  1 1 891 892 0=64 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=4096
+ReLU                     relu_148                 1 1 883 893
+Convolution              convrelu_1               1 1 893 894 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864 9=1
+Convolution              conv_62                  1 1 894 895 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864
+BinaryOp                 add_184                  2 1 895 882 896 0=0
+BinaryOp                 add_185                  2 1 892 896 897 0=0
+Split                    splitncnn_51             1 2 897 898 899
+ReLU                     relu_150                 1 1 899 900
+Convolution              convrelu_2               1 1 900 901 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864 9=1
+Convolution              conv_64                  1 1 901 902 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864
+BinaryOp                 add_186                  2 1 902 898 903 0=0
+Interp                   interpolate_142          1 1 903 904 0=2 3=74 4=74 6=1
+Convolution              conv_65                  1 1 904 905 0=64 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=4096
+ReLU                     relu_152                 1 1 880 906
+Convolution              convrelu_3               1 1 906 907 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864 9=1
+Convolution              conv_67                  1 1 907 908 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864
+BinaryOp                 add_187                  2 1 908 879 909 0=0
+BinaryOp                 add_188                  2 1 905 909 910 0=0
+Split                    splitncnn_52             1 2 910 911 912
+ReLU                     relu_154                 1 1 912 913
+Convolution              convrelu_4               1 1 913 914 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864 9=1
+Convolution              conv_69                  1 1 914 915 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864
+BinaryOp                 add_189                  2 1 915 911 916 0=0
+Interp                   interpolate_143          1 1 916 917 0=2 3=148 4=148 6=1
+Convolution              conv_70                  1 1 917 918 0=64 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=4096
+ReLU                     relu_156                 1 1 877 919
+Convolution              convrelu_5               1 1 919 920 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864 9=1
+Convolution              conv_72                  1 1 920 921 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864
+BinaryOp                 add_190                  2 1 921 876 922 0=0
+BinaryOp                 add_191                  2 1 918 922 923 0=0
+Split                    splitncnn_53             1 2 923 924 925
+ReLU                     relu_158                 1 1 925 926
+Convolution              convrelu_6               1 1 926 927 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864 9=1
+Convolution              conv_74                  1 1 927 928 0=64 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=36864
+BinaryOp                 add_192                  2 1 928 924 929 0=0
+Interp                   interpolate_144          1 1 929 930 0=2 3=296 4=296 6=1
+Convolution              conv_75                  1 1 930 931 0=64 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=4096
+Convolution              conv_76                  1 1 931 932 0=32 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=18432
+Interp                   interpolate_145          1 1 932 933 0=2 3=518 4=518 6=1
+MemoryData               /model/head/Expand_14_output_0 0 1 934 0=518 1=518 2=32
+BinaryOp                 add_193                  2 1 933 934 935 0=0
+Convolution              convrelu_7               1 1 935 936 0=32 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=9216 9=1
+Convolution              conv_78                  1 1 936 937 0=2 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=64
+Permute                  permute_190              1 1 937 938 0=3
+Crop                     slice_68                 1 1 938 939 -23310=1,-1 -23311=1,2 -23309=1,0
+UnaryOp                  exp_194                  1 1 939 940 0=7
+Reshape                  reshape_277              1 1 940 out0 0=518 1=518 2=1

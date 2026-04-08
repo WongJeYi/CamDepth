@@ -1,0 +1,14 @@
+runtime: qnn_context_binary
+precision: float
+tool_versions:
+  qairt: 2.43.0.260127150333_193827
+model_files:
+  depth_anything_v3.bin:
+    inputs:
+      image:
+        shape: [1, 518, 518, 3]
+        dtype: float32
+    outputs:
+      depth_estimates:
+        shape: [1, 518, 518, 1]
+        dtype: float32
