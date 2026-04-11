@@ -35,10 +35,17 @@ jobs:
         with:
           source: ./
           destination: ./_site
-      - name: Inject Google Site Verification Meta Tag
+      
+      - name: Copy Verification File to Site Root
         run: |
-          META_TAG='<meta name="google-site-verification" content="**************" />'
-          find ./_site -name "*.html" -exec sudo sed -i "s|</head>|$META_TAG\n</head>|g" {} +
+          # This forces the static file into the final deployment folder
+          cp google75764ee88c03e7d1.html ./_site/
+
+      - name: Inject Meta Tag (Optional)
+        run: |
+          META_TAG='<meta name="google-site-verification" content="a7f5bSojEYgj3DV2VrI9m-3-W-Jpe19Ux50AEefBZL8" />'
+          # Uses sed to inject the tag into any html files Jekyll generated
+          find ./_site -name "*.html" -exec sed -i "s|</head>|$META_TAG\n</head>|g
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
