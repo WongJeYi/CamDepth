@@ -38,8 +38,10 @@ jobs:
       
       - name: Copy Verification File to Site Root
         run: |
+          mkdir  -p  ./_site
           # This forces the static file into the final deployment folder
           cp google75764ee88c03e7d1.html ./_site/
+          chmod -R 755 ./_site
 
       - name: Inject Meta Tag (Optional)
         run: |
