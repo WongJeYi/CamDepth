@@ -28,8 +28,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
@@ -38,16 +40,15 @@ jobs:
       
       - name: Copy Verification File to Site Root
         run: |
-          mkdir  -p  ./_site
-          # This forces the static file into the final deployment folder
-          cp google75764ee88c03e7d1.html ./_site/
-          chmod -R 755 ./_site
+          # Use sudo because the Jekyll container owns this folder
+          sudo cp google75764ee88c03e7d1.html ./_site/
+          sudo chmod 644 ./_site/google75764ee88c03e7d1.html
 
-      - name: Inject Meta Tag (Optional)
+      - name: Inject Meta Tag
         run: |
           META_TAG='<meta name="google-site-verification" content="a7f5bSojEYgj3DV2VrI9m-3-W-Jpe19Ux50AEefBZL8" />'
-          # Uses sed to inject the tag into any html files Jekyll generated
-          find ./_site -name "*.html" -exec sed -i "s|</head>|$META_TAG\n</head>|g
+          # Fixed the syntax and added sudo for permissions
+          find ./_site -name "*.html" -exec sudo sed -i "s|</head>|$META_TAG\n</head>|g" {} +
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
