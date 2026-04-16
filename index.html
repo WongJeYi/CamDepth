@@ -1,13 +1,118 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <!-- 1. Google Verification Tag -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <meta name="google-site-verification" content="a7f5bSojEYgj3DV2VrI9m-3-W-Jpe19Ux50AEefBZL8" />
-    <link rel="canonical" href="https://github.com/WongJeYi/CamDepth" />
-    <meta http-equiv="refresh" content="2; url=https://github.com/WongJeYi/CamDepth" />
-    <title>Redirecting to CamDepth Source Code...</title>
+    
+    <title>CamDepth | Native Android NPU Depth Estimation & 6DoF Tracking</title>
+    <meta name="description" content="CamDepth: Real-time Monocular Depth Estimation on Android using Snapdragon NPU (Hexagon HTP). Featuring a zero-copy C++ pipeline and QNN acceleration.">
+    <link rel="canonical" href="https://wongjeyi.github.io/CamDepth/" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "CamDepth",
+      "description": "High-performance native C++ Android application leveraging Snapdragon NPU for real-time depth estimation.",
+      "codeRepository": "https://github.com/WongJeYi/CamDepth",
+      "programmingLanguage": ["C++", "Java"],
+      "runtimePlatform": "Android API 29+",
+      "author": {
+        "@type": "Person",
+        "name": "Wong Jeyi"
+      }
+    }
+    </script>
+
+    <style>
+        :root { --primary: #0366d6; --dark: #24292e; --bg: #f6f8fa; --border: #e1e4e8; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; color: #24292e; background: var(--bg); margin: 0; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        header { text-align: center; padding: 60px 20px; background: white; border-bottom: 1px solid var(--border); }
+        h1 { font-size: 2.8rem; margin: 0; letter-spacing: -1px; }
+        .tagline { font-size: 1.25rem; color: #586069; margin: 10px 0 25px; }
+        .badge-container { margin-bottom: 30px; }
+        .badge { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin: 0 5px; color: white; }
+        section { background: white; padding: 35px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+        h2 { color: var(--dark); border-bottom: 1px solid #eaecef; padding-bottom: 10px; margin-top: 0; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } }
+        .btn { display: inline-block; background: var(--dark); color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 1.1rem; transition: transform 0.2s ease; }
+        .btn:hover { transform: translateY(-2px); background: #1b1f23; }
+        .roadmap-item { border-left: 4px solid #ffd33d; padding: 10px 20px; margin: 15px 0; background: #fffdef; }
+        code { background: #f3f3f3; padding: 3px 6px; border-radius: 4px; font-family: "SFMono-Regular", Consolas, monospace; font-size: 90%; }
+        footer { text-align: center; color: #6a737d; padding: 40px 20px; }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
 </head>
 <body>
-    <p>Redirecting you to the <a href="https://github.com/WongJeYi/CamDepth">CamDepth GitHub Repository</a>...</p>
+
+<header>
+    <div class="container">
+        <h1>CamDepth</h1>
+        <p class="tagline">Native Android NPU Depth Estimation & Hardware Odometry</p>
+        <div class="badge-container">
+            <span class="badge" style="background: #2ea44f;">Android SDK 29+</span>
+            <span class="badge" style="background: #00599c;">C++17 Native</span>
+            <span class="badge" style="background: #d22d2d;">QAIRT 2.26 (QNN)</span>
+        </div>
+        <a href="https://github.com/WongJeYi/CamDepth" class="btn" target="_blank" rel="noopener">Explore Code on GitHub</a>
+    </div>
+</header>
+
+<div class="container">
+    
+    <section id="architecture">
+        <h2>Hardware-Accelerated Inference</h2>
+        <p>CamDepth is designed for real-time computer vision on <strong>Snapdragon SoC</strong> hardware. By utilizing the <strong>Qualcomm Hexagon Tensor Processor (HTP)</strong>, the application runs "Depth Anything" models locally with minimal latency.</p>
+        <ul>
+            <li><strong>Zero-Copy Camera Pipeline:</strong> Leveraging <code>AHardwareBuffer</code> to eliminate JVM/Native memory transfer overhead.</li>
+            <li><strong>Locked 60 FPS:</strong> Decoupled triple-buffer architecture ensures the RGB preview remains fluid while the NPU processes inference.</li>
+        </ul>
+    </section>
+
+    <div class="grid">
+        <section>
+            <h3>🚀 Performance Highlights</h3>
+            <ul>
+                <li><strong>Snapdragon HTP:</strong> Dedicated AI acceleration.</li>
+                <li><strong>Async Threads:</strong> CPU and NPU isolated execution.</li>
+                <li><strong>Native Odometry:</strong> Drift-less 6DoF tracking using ARCore + MEMS fusion.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>🛠️ Requirements</h3>
+            <ul>
+                <li>Physical Snapdragon Device.</li>
+                <li>NDK (C++17) & CMake.</li>
+                <li>Qualcomm AI Engine Direct SDK (v2.26+).</li>
+            </ul>
+        </section>
+    </div>
+
+    <section id="roadmap">
+        <h2>Roadmap: Robotics & ROS 2</h2>
+        <p>Turning smartphones into native brains for autonomous drones and rovers:</p>
+        <div class="roadmap-item">
+            <strong>ROS 2 Native Node:</strong> Cross-compiling <code>rclcpp</code> to publish depth and odom topics directly from Android.
+        </div>
+        <div class="roadmap-item">
+            <strong>Nav2 Integration:</strong> Direct interface with ROS 2 Navigation stacks for obstacle avoidance.
+        </div>
+        <div class="roadmap-item">
+            <strong>Point Cloud Unprojection:</strong> Instant 3D cloud generation from 2D depth maps using optimized C++ kernels.
+        </div>
+    </section>
+
+    <footer>
+        <p>Official Repository: <a href="https://github.com/WongJeYi/CamDepth" target="_blank" rel="noopener">github.com/WongJeYi/CamDepth</a></p>
+        <p>&copy; 2026 Wong Jeyi | CamDepth Open Source Research</p>
+    </footer>
+</div>
+
 </body>
 </html>
